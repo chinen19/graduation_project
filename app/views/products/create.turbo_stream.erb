@@ -1,4 +1,4 @@
-<%= turbo_stream.prepend "products-list" do %>
+<%= turbo_stream.prepend "products-list" do %> <!-- turbo_streamで複数箇所のHTMLを同時更新 -->
   <div id="product-<%= @product.id %>" class="bg-white p-4 rounded-lg shadow-md hover:shadow-lg transition">
     <h3 class="text-xl font-bold mb-2"><%= @product.name %></h3>
     <p class="text-sm text-gray-600 mb-1">
@@ -15,6 +15,7 @@
     <div class="flex gap-2">
       <%= link_to '編集', edit_product_path(@product), 
           data: { turbo_frame: "modal" }, 
+          <!-- turbo_frameで囲った部分だけ置換 -->
           class: "px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition" %>
       <%= link_to '削除', product_path(@product), 
           data: { turbo_method: :delete, turbo_confirm: '本当に削除しますか?' }, 
