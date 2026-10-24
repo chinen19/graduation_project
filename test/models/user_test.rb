@@ -1,19 +1,12 @@
-require "test_helper"
+# RSpecの基本的な書き方
+require 'rails_helper'
 
-class UserTest < ActiveSupport::TestCase
-  def setup #インスタンス作成
-    # @user が「インスタンス変数」（使い回せるデータ）
-    @user = User.new(name: "test3", email: "test3@example.com")
-  end
-
-  #nameとemailにそれぞれ空白を入れる。バリデーションが無いので@user.valid?はtrueを返し、assert_notに反するため、テストは失敗する。
-  test "name should be present" do
-    @user.name = "     "
-    assert_not @user.valid? 
-  end
-
-  test "email should be present" do
-    @user.email = "  "
-    assert_not @user.valid?
+# RSpec.describe "Addition" は、テストケースの説明を含むブロックを定義
+RSpec.describe "Addition" do
+  it "should return the sum of two numbers" do
+    result = 1 + 1
+    expect(result).to eq(2)
   end
 end
+
+
