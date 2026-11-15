@@ -9,7 +9,16 @@ Bundler.require(*Rails.groups)
 module App
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
+    # 7.0の標準設定を読み込む
     config.load_defaults 7.0
+    config.time_zone = 'Tokyo'
+
+    # デフォルトのlocaleを日本語(:ja)にする
+    config.i18n.default_locale = :ja
+
+
+    # Railsがロケールファイルを探しに行くパスを設定。config/locales ディレクトリ以下の全てのサブディレクトリにある .rb と .yml ファイルも読み込まれるようになる。
+    config.i18n.load_path += Dir[Rails.root.join('config', 'locales', '**', '*.{rb,yml}').to_s]
 
     # Configuration for the application, engines, and railties goes here.
     #

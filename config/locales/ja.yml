@@ -1,0 +1,6 @@
+ja:
+  activerecord:
+    errors:
+      messages:
+        blank: "が入力されていません。"
+        
