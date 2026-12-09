@@ -5,10 +5,10 @@ RSpec.describe User, type: :model do
 
   # describeでテスト対象をグループ分け
   describe '#create' do
-    # ユーザー名が空であるとき（状況をグループ分け）
-    context 'when user_name is empty' do
-      # should be invalid:無効になるべき（itで何をテストしているのかをグループ分け）
-      it "should be invalid" do
+    # 状況をグループ分け
+    context 'user_nameが空であるとき' do
+      # itで何をテストしているのかをグループ分け
+      it "無効であること（バリデーションエラーになること）" do
         user = build(:user, user_name: '')
         expect(user).not_to be_valid
         
@@ -17,9 +17,8 @@ RSpec.describe User, type: :model do
       end
     end
 
-    # ユーザー名が存在する
-    context 'when user_name is present' do
-      it "should be valid" do
+    context 'user_nameが存在する' do
+      it "有効であること（バリデーションエラーにならない）" do
         # should be invalid:有効になるべき
         # user_name: 'テスト太郎' で、user_name カラムに具体的な値( テスト太郎 )を指定
         user = build(:user, user_name: 'テスト太郎')
@@ -28,9 +27,8 @@ RSpec.describe User, type: :model do
       end
     end
 
-    # ユーザー名が重複している
-    context 'when user_name is duplicated' do
-      it "should be invalid" do
+    context 'user_nameが重複している場合' do
+      it "無効であること（バリデーションエラーになること）" do
         create(:user, user_name: '重複太郎')
         user = build(:user, user_name: '重複太郎')
         expect(user).not_to be_valid
@@ -38,18 +36,16 @@ RSpec.describe User, type: :model do
       end
     end
 
-    # ユーザー名が255文字以内
-    context 'when user_name is too long' do
-      it "should be invalid" do
+    context 'user_nameが255文字以内の場合' do
+      it "無効であること（バリデーションエラーになること）" do
         user = build(:user, user_name: 'a' * 256)
         expect(user).not_to be_valid
         expect(user.errors[:user_name]).to include("は255文字以内で入力してください")
       end
     end
 
-    # emailが大文字と小文字が異なる状態でメールアドレスが重複しているとき
-    context 'when email is duplicated with different case' do
-      it "should be invalid" do
+    context '大文字・小文字が異なる重複したemailの場合' do
+      it "無効であること（バリデーションエラーになること）" do
         create(:user, email: 'test@example.com')
         user = build(:user, email: 'TEST@EXAMPLE.COM')
         expect(user).not_to be_valid
@@ -57,6 +53,20 @@ RSpec.describe User, type: :model do
     end
 
     # password
+     context 'passwordが空の場合' do
+      it "無効であること（バリデーションエラーになること）" do
+        user = build(:user, password: '', password_confirmation: '')
+        expect(user).not_to be_valid
+        expect(user.errors.of_kind?(:password, :blank)).to be true
+      end
+    end
+
+    context 'when password confirmation does not match' do
+      it "should be invalid" do
+        user = build(:user, password: 'password123', password_confirmation: 'different')
+        expect(user).not_to be_valid
+      end
+    end
   end
 end
 
