@@ -44,7 +44,25 @@ RSpec.describe User, type: :model do
       end
     end
 
-    context '大文字・小文字が異なる重複したemailの場合' do
+    # email
+    context 'emailが空であるとき' do
+      it "無効であること（バリデーションエラーになること）" do
+        user = build(:user, email: '')
+        expect(user).not_to be_valid
+        expect(user.errors[:email]).to include("が入力されていません。")
+      end
+    end
+
+    context 'emailが重複している場合' do
+      it "無効であること（バリデーションエラーになること）" do
+        create(:user, email: 'test@example.com')
+        user = build(:user, email: 'test@example.com')
+        expect(user).not_to be_valid
+        expect(user.errors[:email]).to include("はすでに存在します")
+      end
+    end
+
+    context 'すでに同じemailがある状態で、大文字小文字だけ変えたemailを入れる場合' do
       it "無効であること（バリデーションエラーになること）" do
         create(:user, email: 'test@example.com')
         user = build(:user, email: 'TEST@EXAMPLE.COM')
@@ -53,18 +71,48 @@ RSpec.describe User, type: :model do
     end
 
     # password
-     context 'passwordが空の場合' do
+    context 'passwordが空の場合' do
       it "無効であること（バリデーションエラーになること）" do
         user = build(:user, password: '', password_confirmation: '')
         expect(user).not_to be_valid
-        expect(user.errors.of_kind?(:password, :blank)).to be true
+        expect(user.errors.of_kind?(:password, :too_short)).to be true
       end
     end
 
-    context 'when password confirmation does not match' do
-      it "should be invalid" do
+    context 'passwordが2文字以内の場合' do
+      it "無効であること（バリデーションエラーになること）" do
+        user = build(:user, password: 'a' * 2, password_confirmation: 'a' * 2)
+        expect(user).not_to be_valid
+        expect(user.errors[:password]).to include("は3文字以上で入力してください")
+      end
+    end
+
+    context 'passwordが3文字以上の場合' do
+      it "有効であること（バリデーションエラーにならない）" do
+        user = build(:user, password: 'abc', password_confirmation: 'abc')
+        expect(user).to be_valid
+      end
+    end
+
+    context 'passwordとpassword_confirmationが一致しない' do
+      it "無効であること（バリデーションエラーになること）" do
         user = build(:user, password: 'password123', password_confirmation: 'different')
         expect(user).not_to be_valid
+      end
+    end
+
+    context 'password_confirmationが空の場合' do
+      it "無効であること（バリデーションエラーになること）" do
+        user = build(:user, password: 'password123', password_confirmation: '')
+        expect(user).not_to be_valid
+        expect(user.errors[:password_confirmation]).to include("が入力されていません。")
+      end
+    end
+
+    context '全ての属性が正しい場合' do
+      it "有効であること" do
+        user = build(:user)
+        expect(user).to be_valid
       end
     end
   end
