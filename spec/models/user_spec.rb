@@ -4,14 +4,13 @@ require 'rails_helper'
 RSpec.describe User, type: :model do
 
   # describeでテスト対象をグループ分け
-  describe '#create' do
+  describe 'バリデーション' do
     # 状況をグループ分け
     context 'user_nameが空であるとき' do
       # itで何をテストしているのかをグループ分け
       it "無効であること（バリデーションエラーになること）" do
         user = build(:user, user_name: '')
         expect(user).not_to be_valid
-        
         # user_nameが空の場合にエラーメッセージが含まれていることを確認
         expect(user.errors[:user_name]).to include("が入力されていません。")
       end
