@@ -109,7 +109,7 @@ RSpec.describe User, type: :model do
     end
 
     context '全ての属性が正しい場合' do
-      it "有効であること" do
+      it "有効であること（バリデーションエラーにならない）" do
         user = build(:user)
         expect(user).to be_valid
       end
