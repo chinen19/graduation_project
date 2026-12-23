@@ -11,9 +11,9 @@
     </div>
   <% end %>
 
-  <!-- 名前 -->
+  <!-- 商品名 -->
   <div>
-    <%= f.label :name, "名前", class: "block text-sm font-bold mb-2" %>
+    <%= f.label :name, "商品名", class: "block text-sm font-bold mb-2" %>
     <%= f.text_field :name, class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500", placeholder: "名前を入力" %>
   </div>
 
@@ -33,12 +33,12 @@
         { class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" } %>
   </div>
 
-  <!-- メモ -->
+  <!-- コメント -->
   <div>
-    <%= f.label :comment, "メモ", class: "block text-sm font-bold mb-2" %>
+    <%= f.label :comment, "コメント", class: "block text-sm font-bold mb-2" %>
     <%= f.text_area :comment, rows: 4, 
         class: "w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500", 
-        placeholder: "メモを入力" %>
+        placeholder: "コメントを入力" %>
   </div>
 
   <!-- 登録ボタン -->
